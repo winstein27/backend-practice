@@ -71,4 +71,17 @@ describe("routes", () => {
     expect(shortCode.length).toBeGreaterThanOrEqual(MIN_SHORT_CODE_LENGTH);
     expect(shortCode.length).toBeLessThanOrEqual(MAX_SHORT_CODE_LENGTH);
   });
+
+  it("returns the url for a valid shortened url", async () => {
+    const url = "https://test.com";
+
+    let res = await request(app).post("/shorten-url").send({ url });
+    const shortenedUrl = new URL(res.body.url);
+    const shortenedCode = shortenedUrl.pathname.replace("/", "");
+
+    res = await request(app).get(`/${shortenedCode}`);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.url).toBe(url);
+  });
 });
