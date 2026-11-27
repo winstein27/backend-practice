@@ -21,7 +21,7 @@ TypeScript, Node.js and Jest. Later exercises add a web framework, a database an
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------- | ------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | [String Calculator](./string-calculator) | [Roy Osherove's kata](https://osherove.com/tdd-kata-1)                                                      | 2026-11-06 | 70 min | Steps 1–8   | First TDD kata, done with a step-by-step guide. Long and multiple delimiters not implemented yet.                             |
 | [Bowling Game](./bowling-game)           | [Coding Dojo kata](https://codingdojo.org/kata/Bowling/)                                                    | 2026-11-13 | 55 min | In progress | Spares, strikes and tenth-frame bonus rolls. Rejects invalid pin counts and rolls after the game ends.                        |
-| [URL Shortener](./url-shortener)         | [backend-br/desafios](https://github.com/backend-br/desafios/blob/main/url-shortener/PROBLEM.md)            | 2026-11-20 | 50 min | In progress | First exercise with an HTTP API (Express). `POST /shorten-url` done; redirect, 404 for unknown codes and expiration still to do. |
+| [URL Shortener](./url-shortener)         | [backend-br/desafios](https://github.com/backend-br/desafios/blob/main/url-shortener/PROBLEM.md)            | 2026-11-20 | 55 min | In progress | First exercise with an HTTP API (Express). `POST /shorten-url` done; redirect, 404 for unknown codes and expiration still to do. |
 
 ## Running an exercise
 
