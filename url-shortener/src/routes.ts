@@ -20,8 +20,8 @@ export const createRouter = () => {
     res.json({ url: shortened.url });
   });
 
-  router.get("/:shortnedCode", (req, res) => {
-    const shortenedCode = req.params.shortnedCode;
+  router.get("/:shortenedCode", (req, res) => {
+    const shortenedCode = req.params.shortenedCode;
 
     res.json({ url: codeMap.get(shortenedCode)?.url });
   });
