@@ -4,6 +4,8 @@ import { createRouter } from "./routes";
 
 describe("routes", () => {
   let app: Express;
+  const MIN_SHORT_CODE_LENGTH = 5;
+  const MAX_SHORT_CODE_LENGTH = 10;
 
   beforeEach(() => {
     app = express();
@@ -18,7 +20,11 @@ describe("routes", () => {
 
     expect(res.statusCode).toBe(201);
     expect(res.body.url).not.toBe(url);
-    expect(res.body.url.trim().length).toBeGreaterThan(5);
+
+    const shortened = new URL(res.body.url);
+    const shortCode = shortened.pathname.replace("/", "");
+    expect(shortCode.length).toBeGreaterThanOrEqual(MIN_SHORT_CODE_LENGTH);
+    expect(shortCode.length).toBeLessThanOrEqual(MAX_SHORT_CODE_LENGTH);
   });
 
   it("returns two different shortened urls", async () => {
@@ -30,16 +36,24 @@ describe("routes", () => {
 
     expect(res1.statusCode).toBe(201);
     expect(res1.body.url).not.toBe(url1);
-    expect(res1.body.url.trim().length).toBeGreaterThan(5);
-
     expect(res2.statusCode).toBe(201);
-    expect(res2.body.url).not.toBe(url1);
-    expect(res2.body.url.trim().length).toBeGreaterThan(5);
-
+    expect(res2.body.url).not.toBe(url2);
     expect(res1.body.url).not.toBe(res2.body.url);
+
+    const shortened1 = new URL(res1.body.url);
+    const shortCode1 = shortened1.pathname.replace("/", "");
+    expect(shortCode1.length).toBeGreaterThanOrEqual(MIN_SHORT_CODE_LENGTH);
+    expect(shortCode1.length).toBeLessThanOrEqual(MAX_SHORT_CODE_LENGTH);
+
+    const shortened2 = new URL(res2.body.url);
+    const shortCode2 = shortened2.pathname.replace("/", "");
+    expect(shortCode2.length).toBeGreaterThanOrEqual(MIN_SHORT_CODE_LENGTH);
+    expect(shortCode2.length).toBeLessThanOrEqual(MAX_SHORT_CODE_LENGTH);
+
+    expect(shortCode1).not.toBe(shortCode2);
   });
 
-  it("returns the same shortened for the same url", async () => {
+  it("returns the same shortened url for the same url", async () => {
     const url = "https://test.com";
 
     const res1 = await request(app).post("/shorten-url").send({ url });
@@ -47,12 +61,14 @@ describe("routes", () => {
 
     expect(res1.statusCode).toBe(201);
     expect(res1.body.url).not.toBe(url);
-    expect(res1.body.url.trim().length).toBeGreaterThan(5);
-
     expect(res2.statusCode).toBe(200);
     expect(res2.body.url).not.toBe(url);
-    expect(res2.body.url.trim().length).toBeGreaterThan(5);
 
     expect(res1.body.url).toBe(res2.body.url);
+
+    const shortened = new URL(res1.body.url);
+    const shortCode = shortened.pathname.replace("/", "");
+    expect(shortCode.length).toBeGreaterThanOrEqual(MIN_SHORT_CODE_LENGTH);
+    expect(shortCode.length).toBeLessThanOrEqual(MAX_SHORT_CODE_LENGTH);
   });
 });
