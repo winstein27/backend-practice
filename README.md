@@ -25,8 +25,17 @@ TypeScript, Node.js and Jest. Later exercises add a web framework, a database an
 
 ## Running an exercise
 
+Each exercise has its own `package.json`. From its folder:
+
 ```bash
-cd string-calculator
+cd <exercise-folder>   # e.g. bowling-game
 npm install
-npm run test
+npm test
+```
+
+The URL Shortener can also run as a server with hot reload:
+
+```bash
+cd url-shortener
+npm run dev
 ```
